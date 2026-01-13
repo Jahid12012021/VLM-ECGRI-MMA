@@ -85,18 +85,18 @@ def extend_cfg(cfg):
     """
     from yacs.config import CfgNode as CN
 
-    cfg.TRAINER.MMADAPTER = CN()
-    cfg.TRAINER.MMADAPTER.TEXT_CTX_INIT = "a photo of a"  # Modified default
-    cfg.TRAINER.MMADAPTER.PREC = "amp"  # fp16, fp32, amp
+    cfg.TRAINER.ECGRIMMA = CN()
+    cfg.TRAINER.ECGRIMMA.TEXT_CTX_INIT = "a photo of a"  # Modified default
+    cfg.TRAINER.ECGRIMMA.PREC = "amp"  # fp16, fp32, amp
 
     # Put text prompt ctx before transformer 
-    cfg.TRAINER.MMADAPTER.ADAPTER_START = 5 
-    cfg.TRAINER.MMADAPTER.ADAPTER_END = 12
-    cfg.TRAINER.MMADAPTER.ADAPTER_DIM = 32
+    cfg.TRAINER.ECGRIMMA.ADAPTER_START = 5 
+    cfg.TRAINER.ECGRIMMA.ADAPTER_END = 12
+    cfg.TRAINER.ECGRIMMA.ADAPTER_DIM = 32
     
     # --- Split scale for Base and Novel ---
-    cfg.TRAINER.MMADAPTER.ADAPTER_SCALE_BASE = 0.002
-    cfg.TRAINER.MMADAPTER.ADAPTER_SCALE_NOVEL = 0.00085
+    cfg.TRAINER.ECGRIMMA.ADAPTER_SCALE_BASE = 0.002
+    cfg.TRAINER.ECGRIMMA.ADAPTER_SCALE_NOVEL = 0.00085
     
     cfg.DATASET.SUBSAMPLE_CLASSES = "all"  # all, base or new
 
