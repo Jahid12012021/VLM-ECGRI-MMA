@@ -29,7 +29,7 @@ MODEL:
     NAME: "ViT-B/16"
 
 TRAINER:
-  MMADAPTER:
+  ECGRIMMA:
     TEXT_CTX_INIT: "a photo of a"
     ADAPTER_START: 5
     ADAPTER_END: 12
