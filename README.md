@@ -6,7 +6,7 @@
 
 ## 🚀 Overview
 
-![ECGRI-MMA Framework](docs/framework.png)
+![ECGRI-MMA Framework](docs/ECGRI-MMA.png)
 *(Place your architecture diagram here, e.g., the image showing the gating mechanism)*
 
 > **<p align="justify"> Abstract:** Parameter-Efficient Transfer Learning (PETL) has emerged as a dominant paradigm for adapting large-scale Vision Language Models (VLMs), such as CLIP, to downstream tasks. While initial approaches focused on uni-modal adaptation, recent advancements like the Multi-Modal Adapter (MMA) have introduced a “shared bottleneck” mechanism to facilitate cross-modal gradient communication. However, the optimal architecture for this sharing mechanism remains an open question. In this paper, we propose Efficient Channel Gated Residual Integration (ECGRI-MMA), a novel architecture that dynamically regulates the flow of shared semantic information using a content-
