@@ -1,7 +1,7 @@
 #!/bin/bash
 # custom config
 DATA=data/
-TRAINER=MultiModalAdapter
+TRAINER=ECGRIMMA
 
 DATASET=$1
 SEED=$2
