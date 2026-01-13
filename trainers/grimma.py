@@ -140,9 +140,9 @@ class AdapterLearner(nn.Module):
         self.n_cls = len(classnames)
         self._build_text_embedding(cfg, classnames, clip_model)
 
-        start = cfg.TRAINER.MMADAPTER.ADAPTER_START
-        end = cfg.TRAINER.MMADAPTER.ADAPTER_END
-        dim = cfg.TRAINER.MMADAPTER.ADAPTER_DIM
+        start = cfg.TRAINER.GRIMMA.ADAPTER_START
+        end = cfg.TRAINER.GRIMMA.ADAPTER_END
+        dim = cfg.TRAINER.GRIMMA.ADAPTER_DIM
         dtype = clip_model.dtype
         
         n_layers_text = len(clip_model.transformer.resblocks)
@@ -167,8 +167,8 @@ class AdapterLearner(nn.Module):
         )
         
         # --- Load distinct scales for Base and Novel ---
-        self.scale_base = float(cfg.TRAINER.MMADAPTER.ADAPTER_SCALE_BASE)
-        self.scale_novel = float(cfg.TRAINER.MMADAPTER.ADAPTER_SCALE_NOVEL)
+        self.scale_base = float(cfg.TRAINER.GRIMMA.ADAPTER_SCALE_BASE)
+        self.scale_novel = float(cfg.TRAINER.GRIMMA.ADAPTER_SCALE_NOVEL)
 
     # --- Accept scale argument ---
     def return_text_adapter(self, index, scale):
@@ -180,7 +180,7 @@ class AdapterLearner(nn.Module):
 
     def _build_text_embedding(self, cfg, classnames, clip_model):
         dtype = clip_model.dtype
-        text_ctx_init = cfg.TRAINER.MMADAPTER.TEXT_CTX_INIT
+        text_ctx_init = cfg.TRAINER.GRIMMA.TEXT_CTX_INIT
         classnames = [name.replace("_", " ") for name in classnames]
         prompts = [text_ctx_init + " " + name + "." for name in classnames]
         tokenized_prompts = torch.cat([clip.tokenize(p) for p in prompts])
@@ -259,14 +259,14 @@ class CustomCLIP(nn.Module):
 @TRAINER_REGISTRY.register()
 class GRIMMA(TrainerX):
     def check_cfg(self, cfg):
-        assert cfg.TRAINER.MMADAPTER.PREC in ["fp16", "fp32", "amp"]
+        assert cfg.TRAINER.GRIMMA.PREC in ["fp16", "fp32", "amp"]
 
     def build_model(self):
         cfg = self.cfg
         classnames = self.dm.dataset.classnames
         print(f"Loading CLIP (backbone: {cfg.MODEL.BACKBONE.NAME})")
         clip_model = load_clip_to_cpu(cfg)
-        if cfg.TRAINER.MMADAPTER.PREC in ["fp32", "amp"]:
+        if cfg.TRAINER.GRIMMA.PREC in ["fp32", "amp"]:
             clip_model.float()
 
         print("Building custom CLIP with GRI-MMA (Gated Residual Integration)")
@@ -293,14 +293,14 @@ class GRIMMA(TrainerX):
         self.optim = build_optimizer(self.model.adapter_learner, cfg.OPTIM)
         self.sched = build_lr_scheduler(self.optim, cfg.OPTIM)
         self.register_model("adapter_learner", self.model.adapter_learner, self.optim, self.sched)
-        self.scaler = GradScaler() if cfg.TRAINER.MMADAPTER.PREC == "amp" else None
+        self.scaler = GradScaler() if cfg.TRAINER.GRIMMA.PREC == "amp" else None
         
         if torch.cuda.device_count() > 1:
             self.model = nn.DataParallel(self.model)
 
     def forward_backward(self, batch):
         image, label = self.parse_batch_train(batch)
-        prec = self.cfg.TRAINER.MMADAPTER.PREC
+        prec = self.cfg.TRAINER.GRIMMA.PREC
         if prec == "amp":
             with autocast():
                 output = self.model(image)
