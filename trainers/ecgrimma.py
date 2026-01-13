@@ -296,7 +296,7 @@ class ECGRIMMA(TrainerX):
         self.optim = build_optimizer(self.model.adapter_learner, cfg.OPTIM)
         self.sched = build_lr_scheduler(self.optim, cfg.OPTIM)
         self.register_model("adapter_learner", self.model.adapter_learner, self.optim, self.sched)
-        self.scaler = GradScaler() if cfg.TRAINER.MMADAPTER.PREC == "amp" else None
+        self.scaler = GradScaler() if cfg.TRAINER.ECGRIMMA.PREC == "amp" else None
         
         if torch.cuda.device_count() > 1:
             self.model = nn.DataParallel(self.model)
