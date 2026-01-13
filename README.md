@@ -45,7 +45,7 @@ Results reported below are the average accuracy across 11 recognition datasets (
 
 ## 🛠️ Installation
 
-This code is built on top of [MMA](https://github.com/ZjjConan/MMA), which relies on [CoOp](https://github.com/KaiyangZhou/CoOp) and [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch).
+This code is built on top of [MMA](https://github.com/ZjjConan/VLM-MultiModalAdapter), which relies on [CoOp](https://github.com/KaiyangZhou/CoOp) and [Dassl.pytorch](https://github.com/KaiyangZhou/Dassl.pytorch).
 
 1. **Install Dassl** Follow the instructions [here](https://github.com/KaiyangZhou/Dassl.pytorch#installation) to install `dassl` and PyTorch.
 
