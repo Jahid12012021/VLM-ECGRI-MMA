@@ -24,7 +24,7 @@ import datasets.imagenet_a
 import datasets.imagenet_r
 
 
-import trainers.mmadapter
+import trainers.ecgrimma
 
 def print_args(args, cfg):
     print("***************")
