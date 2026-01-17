@@ -1,5 +1,4 @@
 #!/bin/bash
-# custom config
 DATA=data/
 TRAINER=ECGRIMMA
 
